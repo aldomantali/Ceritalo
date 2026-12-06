@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Ceritalo 🏝️</title>
+<meta name="description" content="Dukung Ceritalo lewat QRIS: cerita, sejarah & misteri Gorontalo.">
+<meta property="og:title" content="Support Ceritalo">
+<meta property="og:description" content="Scan QRIS, support seikhlasnya, request desa/sekolahmu!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1b2b;--card:#16263b;--gold:#f2c14e;--text:#f4efe6;--muted:#a9b4c4;--green:#25d366;--pink:#d6307a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:radial-gradient(circle at 50% -10%,#24476b 0,var(--bg) 55%);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:28px 16px 40px}
+main{width:100%;max-width:420px}
+header{text-align:center;margin-bottom:20px}
+.mt{font-size:42px;line-height:1}
+h1{font-size:34px;font-weight:700;letter-spacing:.5px;margin-top:6px}
+h1 span{color:var(--gold)}
+.tag{color:var(--muted);font-size:14px;margin-top:4px}
+.card{background:var(--card);border:1px solid #24364f;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.qris{background:#fff;border-radius:16px;padding:14px;text-align:center}
+.qris img{width:100%;height:auto;display:block;border-radius:8px}
+.qris .miss{color:#c33;font-size:13px;padding:40px 10px;display:none}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font:600 16px Poppins,sans-serif;cursor:pointer;text-decoration:none;color:#fff;margin-top:12px}
+.b-gold{background:var(--gold);color:#2a1a08}
+.b-wa{background:var(--green)}
+.b-ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
+h2{font-size:17px;margin-bottom:12px}
+ol{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7}
+ol b{color:var(--text)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c4262;background:#0f1d2f;color:var(--text);font:400 15px Poppins,sans-serif}
+input:focus{outline:2px solid var(--gold);border-color:transparent}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mt">🏝️</div>
+    <h1>Cerita<span>lo</span></h1>
+    <p class="tag">Cerita, sejarah &amp; misteri Gorontalo</p>
+  </header>
+
+  <section class="card">
+    <h2>💛 Support Ceritalo lewat QRIS</h2>
+    <div class="qris">
+      <img src="qris.png" alt="QRIS Ceritalo" onerror="this.style.display='none';document.querySelector('.miss').style.display='block'">
+      <p class="miss">QRIS belum terpasang. Upload file <b>qris.png</b> ke folder yang sama.</p>
+    </div>
+    <p class="hint" style="color:var(--text);font-weight:600">a.n. CERITA LO, Digital &amp; Kreatif<br><span style="font-weight:400;color:var(--muted);font-size:12px">NMID: ID1025444856922</span></p>
+    <p class="hint">Bisa dibayar pakai semua e-wallet &amp; m-banking<br>(DANA, GoPay, OVO, ShopeePay, BRImo, dll.)</p>
+    <a class="btn b-gold" href="qris.png" download="QRIS-Ceritalo.png">⬇️ Simpan QRIS</a>
+  </section>
+
+  <section class="card">
+    <h2>📌 Cara support &amp; request</h2>
+    <ol>
+      <li><b>Scan</b> QRIS di atas, atau simpan lalu buka dari galeri di aplikasi e-wallet/m-banking.</li>
+      <li>Isi nominal <b>seikhlasnya</b>.</li>
+      <li><b>Screenshot</b> bukti pembayaran.</li>
+      <li>Isi form di bawah, lalu kirim bukti lewat WhatsApp atau DM IG.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>📩 Konfirmasi &amp; request</h2>
+    <label for="nama">Nama kamu</label>
+    <input id="nama" placeholder="contoh: Rina dari Kwandang">
+    <label for="req">Request desa / sekolah / cerita (opsional)</label>
+    <input id="req" placeholder="contoh: Desa Imana, Atinggola">
+    <button class="btn b-wa" onclick="kirimWA()">💬 Kirim via WhatsApp</button>
+    <a class="btn b-ig" href="https://ig.me/m/ceritalo__" target="_blank" rel="noopener">📷 DM Instagram @ceritalo__</a>
+  </section>
+
+  <footer>Terima kasih sudah menjaga cerita Gorontalo tetap hidup 🙏<br>© Ceritalo</footer>
+</main>
+<script>
+function kirimWA(){
+  const n=document.getElementById('nama').value.trim();
+  const r=document.getElementById('req').value.trim();
+  let t='Halo Ceritalo! 👋\nSaya sudah support lewat QRIS.';
+  if(n)t+='\nNama: '+n;
+  if(r)t+='\nRequest: '+r;
+  t+='\n(bukti pembayaran saya lampirkan)';
+  window.open('https://wa.me/6282330758710?text='+encodeURIComponent(t),'_blank');
+}
+</script>
+</body>
+</html>
